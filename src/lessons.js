@@ -5,24 +5,47 @@ export const KEY_PAIRS = [
 ];
 
 const WORDS = [
-  'a', 'all', 'as', 'ask', 'dad', 'fall', 'has', 'had', 'half', 'glass',
+  'a', 'the', 'all', 'as', 'ask', 'dad', 'fall', 'has', 'had', 'half', 'glass',
   'add', 'sad', 'shall', 'flag', 'flash', 'gal', 'glad', 'hall', 'lass',
-  'fast', 'the', 'that', 'this', 'is', 'it', 'we', 'were', 'are', 'you',
+  'fast', 'that', 'this', 'is', 'it', 'we', 'were', 'are', 'you',
   'your', 'for', 'from', 'have', 'good', 'look', 'will', 'with', 'type',
   'home', 'row', 'learn', 'keep', 'hand', 'hands', 'find', 'place', 'time',
   'practice', 'makes', 'better', 'words', 'quick', 'brown', 'fox', 'jump',
   'over', 'lazy', 'dog', 'keyboard', 'every', 'day', 'work', 'well',
+  'air', 'after', 'again', 'also', 'always', 'animal', 'around', 'away',
+  'back', 'ball', 'because', 'before', 'big', 'blue', 'book', 'bring',
+  'call', 'came', 'can', 'cat', 'come', 'could', 'did', 'down', 'each',
+  'early', 'end', 'family', 'far', 'feel', 'first', 'friend', 'give',
+  'great', 'green', 'happy', 'help', 'here', 'house', 'just', 'kind',
+  'know', 'large', 'last', 'leave', 'left', 'life', 'light', 'little',
+  'long', 'make', 'many', 'more', 'morning', 'much', 'name', 'near',
+  'never', 'new', 'night', 'not', 'now', 'one', 'open', 'other', 'out',
+  'people', 'read', 'right', 'said', 'see', 'small', 'some', 'start',
+  'still', 'take', 'than', 'their', 'there', 'think', 'through', 'today',
+  'together', 'under', 'very', 'want', 'water', 'way', 'where', 'world',
 ];
 
-export function makeLesson(index) {
+export const DUTCH_WORDS = [
+  'al', 'als', 'as', 'af', 'sla', 'slag', 'glas', 'gas', 'dag', 'dak',
+  'jas', 'ja', 'ga', 'had', 'hal', 'lad', 'las', 'laag', 'kaas', 'kaal',
+  'de', 'het', 'een', 'en', 'ik', 'jij', 'wij', 'zij', 'je', 'we',
+  'van', 'voor', 'met', 'op', 'in', 'aan', 'naar', 'bij', 'uit', 'over',
+  'huis', 'hand', 'vinger', 'toets', 'leren', 'typen', 'woorden', 'tijd',
+  'goed', 'snel', 'rustig', 'oefen', 'werk', 'water', 'boek', 'fiets',
+  'boom', 'zon', 'maan', 'licht', 'school', 'vriend', 'wereld', 'vandaag',
+];
+
+export function makeLesson(index, language = 'en') {
   if (!Number.isInteger(index) || index < 0 || index >= KEY_PAIRS.length) {
     throw new RangeError('Invalid lesson');
   }
   const keys = KEY_PAIRS.slice(0, index + 1).join('');
-  const words = WORDS.filter((word) => [...word].every((letter) => keys.includes(letter)));
+  const words = (language === 'nl' ? DUTCH_WORDS : WORDS)
+    .filter((word) => [...word].every((letter) => keys.includes(letter)));
   const pair = KEY_PAIRS[index];
   const drills = [pair, [...pair].reverse().join('')];
-  const material = words.length ? [...drills, ...words] : drills;
+  const offset = index >= 10 && words.length ? (index * 7) % words.length : 0;
+  const material = [...drills, ...KEY_PAIRS.slice(0, index), ...words.slice(offset), ...words.slice(0, offset)];
   let text = '';
   let cursor = 0;
   while (text.length < 120) {
