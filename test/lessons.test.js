@@ -24,6 +24,23 @@ test('lessons use words as soon as the learned keys allow them', () => {
   assert.match(makeLesson(9).text, /\bthe\b/);
 });
 
+test('every lesson practises all previously introduced keys', () => {
+  for (const language of ['en', 'nl']) {
+    for (let index = 0; index < KEY_PAIRS.length; index += 1) {
+      const lesson = makeLesson(index, language);
+      for (const key of lesson.keys) {
+        assert.ok(lesson.text.includes(key), `${language} lesson ${index + 1} is missing ${key}`);
+      }
+      assert.ok([...lesson.text].every((key) => key === ' ' || lesson.keys.includes(key)));
+    }
+  }
+});
+
+test('Dutch lessons use Dutch words when their keys become available', () => {
+  assert.match(makeLesson(4, 'nl').text, /\bglas\b/);
+  assert.notEqual(makeLesson(4, 'nl').text, makeLesson(4, 'en').text);
+});
+
 test('passing requires strictly fewer than five percent errors and finishing in time', () => {
   assert.equal(evaluateAttempt(95, 5, 180, 180).passed, false);
   assert.equal(evaluateAttempt(96, 4, 180, 180).passed, true);

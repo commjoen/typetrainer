@@ -34,4 +34,16 @@ describe('typing trainer', () => {
     cy.get('#typing-input').trigger('keydown', { key: 'Dead', code: 'Quote' });
     cy.get('#prompt .typed').should('have.text', "'");
   });
+
+  it('switches to Dutch and remembers the language', () => {
+    cy.get('#language').select('nl');
+    cy.get('html').should('have.attr', 'lang', 'nl');
+    cy.get('#lesson-number').should('contain', 'LES 1');
+    cy.get('#restart').should('have.text', 'Opnieuw beginnen');
+    cy.reload();
+    cy.get('#language').should('have.value', 'nl');
+    cy.get('#feedback').should('contain', 'minder dan 5%');
+    cy.get('#language').select('en');
+    cy.get('#restart').should('have.text', 'Restart');
+  });
 });

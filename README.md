@@ -13,6 +13,10 @@ uses available words as soon as possible. Finish within three minutes with
 be corrected by typing the highlighted character; each wrong key counts.
 Progress is stored locally in the browser.
 
+Choose English or Nederlands independently of the keyboard layout. Changing
+language restarts the current exercise; unlocked lessons remain available.
+Each lesson revisits every character introduced in earlier lessons.
+
 ## Development
 
 Requires Node.js 24 and npm.
