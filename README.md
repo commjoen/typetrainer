@@ -7,8 +7,8 @@ mapping, not the uncommon Dutch national keyboard layout.
 
 The 26 lessons introduce two characters at a time, beginning with `j` and `f`
 on the home row, then the top and bottom rows, numbers and shifted symbols.
-Space is available throughout. Each exercise is at least 100 characters and
-uses available words as soon as possible. Finish within three minutes with
+Space is available throughout. Exercises start at 120 characters and grow by
+four characters per lesson, using available words as soon as possible. Finish within three minutes with
 **less than 5%** incorrect keystrokes to unlock the next lesson. Mistakes must
 be corrected by typing the highlighted character; each wrong key counts.
 Progress is stored locally in the browser.

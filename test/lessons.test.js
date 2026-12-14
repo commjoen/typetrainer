@@ -24,6 +24,14 @@ test('lessons use words as soon as the learned keys allow them', () => {
   assert.match(makeLesson(9).text, /\bthe\b/);
 });
 
+test('each lesson adds four characters to the exercise length', () => {
+  for (const language of ['en', 'nl']) {
+    for (let index = 0; index < KEY_PAIRS.length; index += 1) {
+      assert.equal(makeLesson(index, language).text.length, 120 + index * 4);
+    }
+  }
+});
+
 test('every lesson practises all previously introduced keys', () => {
   for (const language of ['en', 'nl']) {
     for (let index = 0; index < KEY_PAIRS.length; index += 1) {
