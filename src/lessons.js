@@ -48,12 +48,13 @@ export function makeLesson(index, language = 'en') {
   const material = [...drills, ...KEY_PAIRS.slice(0, index), ...words.slice(offset), ...words.slice(0, offset)];
   let text = '';
   let cursor = 0;
-  while (text.length < 120) {
+  const length = 120 + index * 4;
+  while (text.length < length) {
     const word = material[cursor % material.length];
     text += (text ? ' ' : '') + word;
     cursor += 1;
   }
-  return { number: index + 1, newKeys: pair, keys, text, timeLimit: 180 };
+  return { number: index + 1, newKeys: pair, keys, text: text.slice(0, length), timeLimit: 180 };
 }
 
 export function evaluateAttempt(correct, errors, elapsed, timeLimit) {
